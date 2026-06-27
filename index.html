@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Manager Pro</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.socket.io/4.7.4/socket.io.min.js"></script>
+</head>
+<body>
+
+    <nav class="navbar">
+        <h2>Task Manager Pro</h2>
+        <div id="user-info"></div>
+    </nav>
+
+    <div class="app-container">
+        <aside class="sidebar">
+            <h3>My Projects</h3>
+            <div id="projects-list"></div>
+            
+            
+        </aside>
+
+        <main class="board-area" id="board-area" style="display: none;">
+            <h2 id="active-project-title">Select a Project</h2>
+
+            <div style="display: flex; gap: 10px; margin-bottom: 20px; background: #e4e6eb; padding: 10px; border-radius: 6px;">
+                <input type="email" id="invite-email" placeholder="Teammate's email address..." style="margin: 0; flex-grow: 1;">
+                <button onclick="inviteUser()" style="width: auto; padding: 0 20px;">Invite to Board</button>
+            </div>
+            
+            <div class="create-task-box" style="margin-bottom: 20px; display: flex; gap: 10px;">
+                <input type="text" id="new-task-title" placeholder="What needs to be done?" style="margin: 0; flex-grow: 1;">
+                
+                <select id="task-assignee" style="padding: 8px; border-radius: 4px; border: 1px solid #ccc; width: 150px;">
+                    <option value="">Unassigned</option>
+                    </select>
+                
+                <button onclick="createTask()" style="width: auto; padding: 0 20px;">Add Task</button>
+            </div>
+
+            <div class="kanban-board">
+                <div class="kanban-column" ondrop="drop(event, 'To Do')" ondragover="allowDrop(event)">
+                    <h3>To Do</h3>
+                    <div id="col-todo" class="tasks-container" style="min-height: 80%;"></div>
+                </div>
+
+                <div class="kanban-column" ondrop="drop(event, 'In Progress')" ondragover="allowDrop(event)">
+                    <h3>In Progress</h3>
+                    <div id="col-inprogress" class="tasks-container" style="min-height: 80%;"></div>
+                </div>
+
+                <div class="kanban-column" ondrop="drop(event, 'Done')" ondragover="allowDrop(event)">
+                    <h3>Done</h3>
+                    <div id="col-done" class="tasks-container" style="min-height: 80%;"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

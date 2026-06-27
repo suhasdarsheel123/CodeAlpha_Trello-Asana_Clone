@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Task Manager Pro</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Specific styles just for the login screen to keep it centered */
+        body { display: flex; justify-content: center; align-items: center; height: 100vh; background: #ebecf0; }
+        .auth-container { background: white; padding: 40px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); width: 100%; max-width: 400px; }
+        .auth-container h2 { text-align: center; color: #0052cc; margin-bottom: 20px; }
+        .auth-form { display: flex; flex-direction: column; gap: 15px; }
+        .auth-form input { padding: 10px; font-size: 1rem; }
+        .auth-form button { padding: 12px; font-size: 1rem; font-weight: bold; }
+        .toggle-text { text-align: center; margin-top: 15px; font-size: 0.9rem; cursor: pointer; color: #0052cc; }
+        .toggle-text:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+
+    <div class="auth-container">
+        <h2 id="auth-title">Welcome Back</h2>
+        
+        <div id="login-form" class="auth-form">
+            <input type="email" id="login-email" placeholder="Email Address" required>
+            <input type="password" id="login-password" placeholder="Password" required>
+            <button onclick="login()">Log In</button>
+            <p class="toggle-text" onclick="toggleForms()">Need an account? Register here.</p>
+        </div>
+
+        <div id="register-form" class="auth-form" style="display: none;">
+            <input type="text" id="reg-username" placeholder="Username" required>
+            <input type="email" id="reg-email" placeholder="Email Address" required>
+            <input type="password" id="reg-password" placeholder="Password" required>
+            <button onclick="register()">Create Account</button>
+            <p class="toggle-text" onclick="toggleForms()">Already have an account? Log in.</p>
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+body { background-color: #f4f5f7; color: #172b4d; }
+
+.navbar { background: #0052cc; color: white; padding: 15px 20px; display: flex; justify-content: space-between; }
+.app-container { display: flex; height: calc(100vh - 60px); }
+
+/* Sidebar */
+.sidebar { width: 260px; background: #ebecf0; padding: 20px; border-right: 1px solid #dfe1e6; overflow-y: auto; }
+.project-item { padding: 10px; background: white; margin-bottom: 8px; border-radius: 4px; cursor: pointer; box-shadow: 0 1px 2px rgba(0,0,0,0.1); }
+.project-item:hover { background: #fafbfc; }
+.project-item.active { border-left: 4px solid #0052cc; font-weight: bold; }
+
+/* Main Board Area */
+.board-area { flex-grow: 1; padding: 30px; overflow-y: auto; }
+.tasks-container { display: flex; flex-direction: column; gap: 15px; margin-top: 20px; }
+
+/* Task Cards */
+.task-card { background: white; padding: 15px; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border-left: 4px solid #ff991f; }
+.task-card h4 { margin-bottom: 10px; }
+.comments-area { margin-top: 15px; padding-top: 15px; border-top: 1px solid #eee; background: #f9f9f9; padding: 10px; border-radius: 4px; }
+.comment-list { font-size: 0.9rem; margin-bottom: 10px; max-height: 150px; overflow-y: auto; }
+.comment { padding: 5px 0; border-bottom: 1px dashed #ccc; }
+
+/* Inputs & Buttons */
+input { padding: 8px; width: 100%; border: 1px solid #ccc; border-radius: 4px; margin-bottom: 5px; }
+button { background: #0052cc; color: white; border: none; padding: 8px 12px; border-radius: 4px; cursor: pointer; width: 100%; }
+button:hover { background: #0047b3; }
+.create-box, .create-task-box { margin-top: 20px; background: #dfe1e6; padding: 10px; border-radius: 6px; }
+/* --- KANBAN BOARD STYLES --- */
+.kanban-board { 
+    display: flex; 
+    gap: 20px; 
+    align-items: flex-start;
+}
+.kanban-column { 
+    flex: 1; 
+    background: #ebecf0; 
+    padding: 15px; 
+    border-radius: 8px; 
+    min-height: 500px; 
+}
+.kanban-column h3 { 
+    text-align: center; 
+    margin-bottom: 15px; 
+    color: #5e6c84; 
+}
+.status-btn {
+    background: #e4e6eb;
+    color: #050505;
+    font-size: 0.75rem;
+    padding: 4px 8px;
+    margin-top: 10px;
+}
+.status-btn:hover { background: #d8dadf; }
+/* --- DRAG & DROP AND DELETE STYLES --- */
+.task-card {
+    cursor: grab;
+    transition: transform 0.2s;
+}
+.task-card:active {
+    cursor: grabbing;
+}
+.task-card.dragging {
+    opacity: 0.5;
+    transform: scale(0.95);
+}
+
+.delete-btn {
+    background: transparent;
+    color: #dc3545;
+    font-size: 0.8rem;
+    padding: 2px 5px;
+    width: auto;
+    border: 1px solid transparent;
+}
+.delete-btn:hover {
+    background: #ffebe9;
+    border: 1px solid #dc3545;
+    color: #dc3545;
+}
